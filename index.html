@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Daftar kode proses jahit dan slip gaji karyawan Thava Garment Studio.">
+<title>Kode Proses &amp; Slip Gaji</title>
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="assets/icon-192.png">
+<meta name="theme-color" content="#1E2D5A">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Hanken+Grotesk:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="css/style.css?v=11">
+</head>
+<body>
+<div id="app"></div>
+<noscript>Website ini memerlukan JavaScript. Aktifkan JavaScript di browser Anda.</noscript>
+
+<!-- Pustaka dari internet: Excel (SheetJS dan ExcelJS) dan PDF (jsPDF) -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/exceljs/4.4.0/exceljs.min.js"></script>
+
+<script src="js/data.js?v=11"></script>
+<script src="js/logo.js?v=11"></script>
+<script src="js/app.js?v=11"></script>
+<script>
+/* Daftarkan service worker (hanya berjalan di alamat http/https, bukan dari file) */
+if('serviceWorker' in navigator&&/^https?:/.test(location.protocol))addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})});
+</script>
+</body>
+</html>

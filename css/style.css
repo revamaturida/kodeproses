@@ -1,0 +1,222 @@
+/* =====================================================================
+   Kode Proses & Slip Gaji - Thava Garment Studio
+   Tema: denim dengan aksen benang tembaga.
+   Warna utama ada di bagian :root di bawah (ganti di sini bila perlu).
+   Logo diambil dari folder assets (logo-putih.png dan logo-asli.png).
+   ===================================================================== */
+:root{--bg:#F2F3F8;--card:#fff;--ink:#172033;--mut:#667085;--line:#E3E6EE;--den:#1E2D5A;--cop:#D97738;--copt:#B4581F;--btn:#1E2D5A;--btnk:#fff;--calc:#F6F7FB;--hi:#FFEBD2;--warn:#C2362B;--amber:#E0A100;--focus:#2F5BE0;--sh:0 1px 2px rgba(23,32,51,.06),0 10px 30px rgba(23,32,51,.07);color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0D1222;--card:#151C32;--ink:#E8ECF6;--mut:#9AA5BD;--line:#252E4C;--den:#3A4D9A;--copt:#F0A06A;--btn:#8EA3F2;--btnk:#0D1222;--calc:#111830;--hi:#4A3418;--warn:#FF8F85;--focus:#9DB0FF;--sh:0 1px 2px rgba(0,0,0,.4),0 10px 30px rgba(0,0,0,.35);color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0D1222;--card:#151C32;--ink:#E8ECF6;--mut:#9AA5BD;--line:#252E4C;--den:#3A4D9A;--copt:#F0A06A;--btn:#8EA3F2;--btnk:#0D1222;--calc:#111830;--hi:#4A3418;--warn:#FF8F85;--focus:#9DB0FF;--sh:0 1px 2px rgba(0,0,0,.4),0 10px 30px rgba(0,0,0,.35);color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 "Hanken Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:hidden}
+#app{padding-bottom:48px}
+#app>*:not(header){width:calc(100% - 32px);max-width:1280px;margin-left:auto;margin-right:auto}
+header{position:relative;display:flex;align-items:center;gap:16px;flex-wrap:wrap;padding:28px max(16px,calc((100% - 1280px)/2)) 92px;color:#fff;background:linear-gradient(135deg,#1E2D5A 0%,#13204B 100%);overflow:hidden}
+header::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,rgba(255,255,255,.04) 0 2px,transparent 2px 7px);pointer-events:none}
+header::before{content:"";position:relative;z-index:1;flex:none;width:200px;height:50px;background:url("../assets/logo-putih.png") left center/contain no-repeat}
+header>*{position:relative;z-index:1}
+.eyebrow{display:none;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:#F2B88E;font-weight:700;margin-bottom:4px}
+h1{margin:0;font:800 30px/1.1 "Bricolage Grotesque","Hanken Grotesk",system-ui,sans-serif;letter-spacing:-.02em}
+#sub{margin:4px 0 0;color:rgba(255,255,255,.72);font-size:14px}
+.act{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-left:auto}
+#st{font-size:13px;color:rgba(255,255,255,.82);margin-right:4px}
+#st.d::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--amber);margin-right:7px}
+header button{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.3);color:#fff}
+header button:hover{background:rgba(255,255,255,.18);border-color:rgba(255,255,255,.5)}
+header .pri{background:var(--cop);border-color:var(--cop)}
+header .pri:disabled{opacity:.45}
+@media (max-width:700px){header{padding-bottom:84px}h1{font-size:25px}.act{margin-left:0;width:100%}}
+button{font:inherit;font-weight:600;font-size:14px;cursor:pointer;border-radius:10px;padding:9px 16px;border:1px solid var(--line);background:var(--card);color:var(--ink);transition:background .15s,border-color .15s,filter .15s}
+button:hover{border-color:var(--mut)}button:active{transform:translateY(1px)}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+.pri{background:var(--btn);color:var(--btnk);border-color:var(--btn)}.pri:hover{filter:brightness(1.12);border-color:var(--btn)}.pri:disabled{opacity:.4;cursor:default;filter:none}
+.wa{background:#1FA855;border-color:#1FA855;color:#fff}.wa:hover{filter:brightness(1.08);border-color:#1FA855}
+.warn{color:var(--warn)}
+.views{position:relative;z-index:2;display:flex;gap:8px;margin-top:-62px;margin-bottom:44px}
+.vw{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.32);color:#fff;border-radius:999px;padding:8px 20px}
+.vw:hover{background:rgba(255,255,255,.2);border-color:rgba(255,255,255,.55)}
+.vw.on{background:#fff;color:#1E2D5A;border-color:#fff}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-bottom:22px}
+@media (max-width:760px){.stats{grid-template-columns:repeat(2,1fr)}}
+.stat{position:relative;overflow:hidden;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px 16px;box-shadow:var(--sh);min-width:0}
+.stat::after{content:"";position:absolute;left:16px;right:16px;bottom:8px;border-bottom:2px dashed var(--cop);opacity:.55}
+.stat span{display:block;font-size:12px;font-weight:600;color:var(--mut);letter-spacing:.02em}
+.stat b{display:block;margin:2px 0 8px;font:800 24px/1.25 "Bricolage Grotesque","Hanken Grotesk",sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.stat em{display:block;font-style:normal;font-size:12px;color:var(--mut);margin-bottom:6px}
+.tabs{display:flex;gap:8px;overflow-x:auto;align-items:center;padding:2px 2px 14px}
+.tab{border-radius:999px;padding:8px 16px;color:var(--mut);white-space:nowrap}
+.tab i{font-style:normal;font-size:11px;margin-left:8px;background:var(--calc);border-radius:999px;padding:1px 8px;color:var(--mut);font-weight:600}
+.tab.on{background:var(--btn);color:var(--btnk);border-color:var(--btn)}.tab.on i{background:rgba(255,255,255,.22);color:inherit}
+.tab.add{border-style:dashed;border-color:var(--cop);color:var(--copt);background:transparent}
+.ruler{display:none}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:var(--sh);overflow:hidden}
+.bar,.panel>.add{display:flex;gap:10px;flex-wrap:wrap;align-items:center;padding:14px 18px;border-bottom:1px solid var(--line)}
+.panel>.add{background:var(--calc);box-shadow:inset 4px 0 var(--cop)}
+.sp{flex:1}
+input,select{height:38px;padding:0 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:inherit;font:inherit}
+input::placeholder{color:var(--mut);opacity:.75}
+input[type=search]{padding-left:36px;background:var(--card) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%2398A2B3' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='9' cy='9' r='6'/%3E%3Cpath d='M14 14l4 4'/%3E%3C/svg%3E") 12px center/16px no-repeat}
+.bar input[type=search]{width:min(340px,100%)}
+.tg{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--mut);font-weight:600}.tg input{width:140px}
+.panel>.add input{flex:1 1 120px;min-width:0}.panel>.add input:nth-child(1){flex:0 1 120px}.panel>.add input:nth-child(2){flex:2 1 230px}
+.wrap{overflow:auto;max-height:68vh}
+.panel>.wrap th:nth-child(1){min-width:110px}.panel>.wrap th:nth-child(2){min-width:250px}
+.slips>*{min-width:0}
+table{border-collapse:separate;border-spacing:0;width:100%;min-width:940px;font-variant-numeric:tabular-nums}
+th{position:sticky;top:0;z-index:1;background:var(--calc);text-align:left;font-size:11.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--mut);padding:12px 10px;border-bottom:1px solid var(--line);line-height:1.25;vertical-align:bottom}
+th.r{text-align:right}
+td{padding:0;border-bottom:1px solid var(--line)}
+tbody tr:hover td{background:var(--calc)}
+td input{width:100%;height:40px;border:0;border-radius:0;background:transparent;padding:0 10px}
+td input:hover{background:rgba(127,140,170,.08)}
+td input:focus{outline:2px solid var(--focus);outline-offset:-2px;background:var(--card)}
+td.n input{text-align:right}
+td.c{color:var(--mut);text-align:right;padding:0 10px;white-space:nowrap}
+td.c:nth-child(3){color:var(--ink);font-weight:700}
+tr.dup td:first-child{box-shadow:inset 3px 0 var(--amber)}
+tr.fl td{animation:fl 1.8s}
+@keyframes fl{from{background:var(--hi)}}
+@media (prefers-reduced-motion:reduce){tr.fl td{animation:none}}
+.x{width:34px;height:34px;padding:0;border:0;background:transparent;font-size:19px;color:var(--mut);opacity:.4}
+tr:hover .x{opacity:1}.x:hover{color:var(--warn);border-color:transparent}
+tfoot td{padding:14px 10px;font-weight:700;border-top:2px dashed var(--cop);text-align:right}
+.empty{padding:36px 18px;color:var(--mut);text-align:center}
+dialog{border:1px solid var(--line);border-radius:18px;background:var(--card);color:var(--ink);padding:24px;width:min(460px,92vw);box-shadow:0 24px 70px rgba(13,18,34,.35)}
+dialog::backdrop{background:rgba(13,18,34,.55);backdrop-filter:blur(2px)}
+dialog h2{margin:0 0 8px;font:800 20px/1.2 "Bricolage Grotesque","Hanken Grotesk",sans-serif}dialog p{margin:0;color:var(--mut)}
+dialog label{display:block;margin-top:14px;font-size:13px;font-weight:600;color:var(--mut)}
+dialog label input,dialog label select{display:block;width:100%;margin-top:5px}
+.row{display:flex;justify-content:flex-end;gap:8px;margin-top:20px}
+.slips{display:grid;grid-template-columns:310px 1fr;gap:18px;align-items:start}
+@media (max-width:900px){.slips{grid-template-columns:1fr}}
+.sum{margin:0;padding:11px 18px;font-size:13px;font-weight:600;color:var(--mut);border-bottom:1px solid var(--line)}
+.sl-list{max-height:62vh;overflow:auto}
+.sl-it{display:flex;align-items:center;gap:12px;width:100%;text-align:left;border:0;border-bottom:1px solid var(--line);border-radius:0;padding:12px 18px;background:transparent}
+.sl-it:hover{background:var(--calc);border-color:var(--line)}
+.sl-it.on{background:var(--calc);box-shadow:inset 4px 0 var(--cop)}
+.av{flex:none;display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--den);color:#fff;font:700 13px "Bricolage Grotesque","Hanken Grotesk",sans-serif;font-style:normal;box-shadow:0 0 0 2px var(--card),0 0 0 3.5px var(--cop)}
+.nm2{flex:1;min-width:0}.sl-it b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sl-it small{display:block;color:var(--mut);font-size:12px}.sl-it em{font-style:normal;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.paper{--card:#fff;--ink:#172033;--mut:#667085;--line:#E6E9F0;--calc:#F6F7FB;--focus:#2F5BE0;background:#fff;color:var(--ink);border:1px solid #D9DEE8;border-radius:18px;overflow:clip;box-shadow:var(--sh)}
+.pb{position:relative;padding:24px 26px 0 26px;background:linear-gradient(135deg,#1E2D5A 0%,#13204B 100%);color:#fff;overflow:hidden}
+.pb::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,rgba(255,255,255,.04) 0 2px,transparent 2px 7px);pointer-events:none}
+.pb::before{content:"";display:block;position:relative;z-index:1;width:210px;height:52px;margin-bottom:10px;background:url("../assets/logo-putih.png") left center/contain no-repeat}
+.pb>*{position:relative;z-index:1}
+.paper .co,.paper .ad{display:block;width:100%;border:0;border-radius:0;height:auto;background:transparent;padding:2px 0;color:#fff;font-weight:700}
+.paper .co{font:800 25px/1.2 "Bricolage Grotesque","Hanken Grotesk",sans-serif;letter-spacing:-.01em}
+.paper .ad{font-weight:400;font-size:13px;color:#C9D3E6}
+.pt{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:18px -26px 0 -26px;padding:13px 26px 13px 26px;border-top:2px dashed rgba(217,119,56,.9);font-size:12px}
+.pt b{letter-spacing:.16em}
+.pt span{background:#D97738;color:#fff;font-weight:700;padding:4px 14px;border-radius:999px}.pt span:empty{display:none}
+.meta{display:grid;grid-template-columns:1fr 1fr;gap:18px 30px;padding:22px 26px;background:var(--calc);border-bottom:1px solid var(--line)}
+@media (max-width:600px){.meta{grid-template-columns:1fr}}
+.mt{display:block;font-size:11px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--mut)}
+.mt input{display:block;width:100%;height:auto;margin-top:3px;border:0;border-bottom:1px solid #D5DAE6;border-radius:0;background:transparent;padding:0 0 5px;font-weight:700;font-size:16px;letter-spacing:0;text-transform:none;color:var(--ink)}
+.paper .wrap{max-height:none;padding:8px 16px 20px}.paper table{min-width:640px}
+.paper th:nth-child(1){width:130px}.paper th:nth-child(3){min-width:240px}.paper th:nth-child(4),.paper th:nth-child(5){width:96px}.paper th:nth-child(6){width:130px}
+.paper th{position:static;background:transparent;border-bottom:1.5px solid var(--ink);padding:11px 8px}
+.paper tbody tr:nth-child(even) td{background:#FAFBFD}
+.paper tbody tr:hover td{background:#F3F5FA}
+.paper select{width:100%;height:38px;border:0;background:transparent;color:var(--mut);font:inherit;font-size:13px;padding:0 4px}
+.paper td.kt{padding:0 10px}
+.paper .kd{text-transform:uppercase;font-weight:700}
+.paper tr.bad td.kt{color:var(--warn)}
+.paper input.ov{box-shadow:inset 0 -2px var(--amber)}
+.paper td.am{text-align:right;padding:0 10px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.paper tfoot td{border:0;font-weight:400;padding:5px 8px;text-align:right;color:var(--mut)}
+.paper tfoot td.lb{text-align:right}
+.paper tfoot tr.sb td{font-weight:700;color:var(--ink);padding-top:14px}
+.paper tfoot tr.tt td{background:#1E2D5A;color:#fff;font:800 22px/1.2 "Bricolage Grotesque","Hanken Grotesk",sans-serif;padding:18px 12px;border-top:2px dashed #D97738;border-bottom:2px dashed #D97738}
+.paper tfoot tr.tt td.lb{text-align:left;font-size:13px;letter-spacing:.14em;text-transform:uppercase;border-radius:12px 0 0 12px;border-left:2px dashed #D97738}
+.paper tfoot tr.tt td:last-child{border-radius:0 12px 12px 0;border-right:2px dashed #D97738}
+.paper::after{content:"Terima kasih atas kerja keras Anda. Slip ini dibuat otomatis.";display:block;text-align:center;padding:14px;font-size:12px;color:var(--mut);border-top:1px dashed #D5DAE6}
+@media (max-width:600px){.paper table{min-width:560px}.paper .co{font-size:19px}.pt span{white-space:nowrap}.pt b{letter-spacing:.1em}}
+.share{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:16px;padding:14px 18px;background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:var(--sh)}
+.share .tg input{width:210px}
+.pact{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:14px}
+.hint{margin:10px 2px 0;font-size:13px;color:var(--mut)}.hint a{color:var(--copt);font-weight:700}
+#app>.login{position:fixed;inset:0;z-index:50;width:auto;max-width:none;margin:0;display:grid;place-items:center;padding:20px;background:linear-gradient(135deg,#1E2D5A,#13204B);overflow:auto}
+.login::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,rgba(255,255,255,.04) 0 2px,transparent 2px 7px);pointer-events:none}
+.lcard{position:relative;z-index:1;width:min(400px,100%);background:var(--card);color:var(--ink);border-radius:20px;padding:30px 28px 26px;box-shadow:0 30px 80px rgba(5,10,30,.5);display:flex;flex-direction:column;gap:12px;text-align:center}
+.lcard h1{font-size:25px;color:var(--ink)}
+.lcard p{margin:0;color:var(--mut);font-size:14px}
+.llogo{width:min(270px,82%);aspect-ratio:4.01;margin:0 auto 6px;background:url("../assets/logo-asli.png") center/contain no-repeat}
+.lcard input{height:46px}
+.lcard .pri{height:48px;margin-top:2px;font-size:15px}
+.lcard p.lerr{min-height:20px;color:var(--warn);font-weight:600;font-size:13px}
+.paper tfoot input{height:34px;border:1px solid #D5DAE6;border-radius:8px;background:#fff;color:#172033;font-weight:600}
+.paper tfoot input:hover{border-color:#98A2B3}
+.paper tfoot input.ml{text-align:right}
+.paper tfoot tr:not(.tt):not(.sb) td{padding:4px 6px}
+.paper .co{display:none}
+header>div:first-of-type{padding-left:22px;border-left:1px solid rgba(255,255,255,.28)}
+@media (max-width:700px){header::before{width:170px;height:42px}header>div:first-of-type{flex-basis:100%;padding-left:0;border-left:0}}
+
+/* Filter tanggal dan kelompok slip per tanggal */
+.flt{display:grid;gap:10px;padding:12px 18px 14px;border-bottom:1px solid var(--line)}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{padding:5px 12px;border-radius:999px;font-size:13px}
+.chip.on{background:var(--btn);color:var(--btnk);border-color:var(--btn)}
+.rng{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.rng label{display:block;font-size:12px;font-weight:600;color:var(--mut)}
+.rng input{display:block;width:100%;min-width:0;margin-top:3px;height:36px;padding:0 6px;font-size:12.5px}
+.flt small{color:var(--mut);font-size:12px}
+.gh{position:sticky;top:0;z-index:1;display:flex;justify-content:space-between;gap:8px;padding:8px 18px;background:var(--calc);border-bottom:1px solid var(--line);font-size:12px;font-weight:700;color:var(--mut)}
+.gh b{color:var(--ink);font-variant-numeric:tabular-nums}
+
+/* Periode kerja (dari - sampai) */
+.mt.wide{grid-column:1/-1}
+.pair{display:flex;align-items:flex-end;gap:10px;margin-top:3px}
+.pair input{flex:1;margin-top:0}
+.pair em{font-style:normal;color:var(--mut);font-weight:600;padding-bottom:6px;font-size:13px;letter-spacing:0;text-transform:none}
+.pnote{display:block;margin-top:6px;font-size:12px;font-weight:500;letter-spacing:0;text-transform:none;color:#B4581F}
+.pnote:empty{display:none}
+
+/* Dialog sheet baru: pilih tampilan sheet */
+dialog.nsd{width:min(600px,94vw)}
+.tplab{margin:18px 0 8px!important;font-size:13px;font-weight:600;color:var(--mut)}
+.tps{display:grid;gap:10px}
+.tp{display:block;width:100%;text-align:left;padding:14px 16px;border-radius:14px;border:1.5px solid var(--line);background:var(--card)}
+.tp b{display:block;font-size:15px}
+.tp small{display:block;margin:2px 0 10px;color:var(--mut);font-size:13px;font-weight:500}
+.tp .cols{display:flex;flex-wrap:wrap;gap:5px}
+.tp .cols i{font-style:normal;font-size:11.5px;font-weight:600;padding:3px 9px;border-radius:6px;background:var(--calc);color:var(--mut);border:1px solid var(--line)}
+.tp[aria-checked=true]{border-color:var(--btn);background:var(--calc);box-shadow:0 0 0 3px rgba(47,91,224,.16)}
+.tp[aria-checked=true] b::after{content:"  ✓ dipilih";color:var(--copt);font-size:12px;font-weight:700}
+.lerr2{margin:10px 0 0!important;min-height:0;color:var(--warn)!important;font-weight:600;font-size:13px}
+.lerr2:empty{display:none}
+
+/* Baris isian "tambah proses" di bagian bawah tabel slip */
+.paper tbody tr.ent td,.paper tbody tr.ent:hover td{background:#FFF6EC;border-top:2px dashed #D97738;border-bottom:1px solid #F1D9C0}
+.paper tr.ent select{border:1px solid #E0B48A;background:#fff;color:#172033;border-radius:8px;height:38px;padding:0 6px}
+.paper tr.ent td input{background:#fff;border:1px solid #E0B48A;border-radius:8px;height:38px}
+.paper tr.ent td input:focus{outline:2px solid #2F5BE0;outline-offset:1px}
+.paper tr.ent .qk{text-transform:uppercase;font-weight:700}
+.paper tr.ent td.kt{font-size:13px;color:#667085}
+.paper tr.ent td.kt.go{color:#172033;font-weight:600}
+.paper tr.ent td.kt.ok{color:#1A7F4B;font-weight:600}
+.paper tr.ent td.kt.bad{color:#C2362B;font-weight:600}
+.paper tr.ent td.ep{font-weight:600;color:#172033}
+.ok2{width:34px;height:34px;padding:0;border-radius:50%;border:0;background:#1E2D5A;color:#fff;font-size:20px;line-height:1}
+.ok2:hover{filter:brightness(1.2);border:0}
+.paper th:nth-child(2){min-width:140px}
+
+/* Slip gaji harian */
+.paper .mt select{display:block;width:100%;margin-top:3px;height:auto;border:0;border-bottom:1px solid #D5DAE6;border-radius:0;background:transparent;padding:0 0 5px;font-weight:700;font-size:16px;color:#172033}
+.paper table.hz{min-width:620px}
+.paper td.xx{width:26px;text-align:center;color:#98A2B3}
+.paper .hn{font-weight:600}
+.paper .hu{max-width:90px}
+.paper tr.neg td.am{color:#C2362B}
+.paper tr.ent .hh{margin-left:4px;font-size:12px;color:#667085}
+.paper tr.ent td button:not(.ok2){margin-right:8px;font-size:13px;padding:7px 14px;background:#fff}
+
+/* Baris tambahan dan potongan (kasbon) pada slip borongan */
+.paper tfoot tr.ex td{padding:4px 6px}
+.paper tfoot tr.ex input.exn{text-align:left}
+.paper tfoot tr.neg td.am{color:#C2362B;font-weight:600}
+.paper tfoot tr.addx td{text-align:left;padding:8px 8px 6px}
+.paper tfoot tr.addx button{margin-right:8px;font-size:13px;padding:6px 14px;background:#fff;color:#172033}
+.paper tfoot tr.addx button.warn{color:#C2362B}
+.paper tfoot tr.addx .hh{font-size:12px;color:#667085}

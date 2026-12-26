@@ -1,0 +1,228 @@
+KODE PROSES & SLIP GAJI - THAVA GARMENT STUDIO
+==============================================
+
+Website untuk mengelola daftar kode proses jahit (beberapa sheet) dan membuat
+slip gaji karyawan borongan. Slip bisa diunduh sebagai PDF atau Excel dan
+dikirim ke WhatsApp. Tidak perlu instalasi dan tidak ada server.
+
+
+ISI FOLDER
+----------
+index.html        Halaman utama (hanya kerangka, ringkas).
+manifest.webmanifest, sw.js   Berkas pendukung agar bisa dipasang sebagai aplikasi.
+css/style.css     Seluruh tampilan: warna, huruf, tata letak.
+js/app.js         Seluruh logika: login, tabel, slip, PDF, Excel, WhatsApp.
+js/data.js        Data awal (daftar kode proses). Sudah DIENKRIPSI, tidak
+                  bisa dibaca tanpa login. Jangan diubah dengan tangan.
+js/logo.js        Logo cadangan untuk PDF dan Excel (dipakai bila folder assets
+                  tidak bisa dibaca, misalnya index.html dibuka langsung).
+assets/           Gambar: ttd.png (tanda tangan), logo-putih.png (untuk latar gelap),
+                  logo-asli.png (untuk latar terang), favicon.png (ikon tab).
+BACA-SAYA.txt     Panduan ini.
+
+Semua file harus tetap berada di folder dan nama yang sama seperti di atas.
+
+
+CARA MEMASANG DI GITHUB PAGES (GRATIS)
+--------------------------------------
+1. Buat akun di https://github.com lalu klik "New repository".
+   Beri nama, misalnya "kode-proses", pilih Public, klik "Create repository".
+2. Klik "uploading an existing file". Tarik SEMUA isi folder ini (index.html,
+   folder css, js, assets, dan BACA-SAYA.txt) ke halaman itu.
+   Pastikan folder ikut terunggah, bukan hanya file di dalamnya.
+   Klik "Commit changes".
+3. Buka Settings > Pages. Pada "Source" pilih "Deploy from a branch", pilih
+   branch "main" dan folder "/ (root)", lalu Save.
+4. Tunggu 1-2 menit. Alamat website:
+   https://NAMA-GITHUB-ANDA.github.io/kode-proses/
+
+Alternatif yang lebih mudah: tarik seluruh folder ini ke
+https://app.netlify.com/drop atau Cloudflare Pages.
+
+PENTING: buka website lewat alamat hosting tersebut, jangan dengan klik dua
+kali index.html di komputer. Login dan logo di PDF/Excel membutuhkan alamat
+https (atau localhost).
+
+
+SLIP GAJI HARIAN
+----------------
+- Selain slip borongan (per proses), tersedia slip harian seperti file Excel
+  SALARY HARIAN. Buat dengan tombol "+ Slip harian", atau ubah "Jenis gaji" di
+  form slip menjadi Harian.
+- Rincian slip harian: Gaji Pokok (tarif x hari), Lembur (tarif x jam), dan Uang
+  Makan (tarif x hari). Jumlah tiap baris = tarif x qty, dan "Jumlah yang
+  dibayar" = total semua baris, sama seperti rumus di Excel (D*B, B*D, SUM).
+- "+ Tambah baris" menambah komponen lain (bonus, dll). "+ Potongan (kasbon)"
+  menambah baris potongan: isi nominal positif, nilainya otomatis dikurangkan.
+- Slip borongan juga punya baris tambahan di bawah "Uang makan": klik "+ Potongan
+  (kasbon)" untuk potongan (isi nominal positif, otomatis dikurangkan) atau "+ Tambah
+  baris" untuk bonus dan lainnya. Baris ini ikut ke total, PDF, Excel slip, dan
+  kolom "Gaji / proses" di Rekap. "Duplikat" menyimpan barisnya dengan qty dikosongkan.
+- Tombol "Impor" membaca file Excel gaji harian (format sheet SALARY HARIAN:
+  dua kolom slip berdampingan) dan membuat slip untuk semua karyawan di file,
+  lengkap dengan bagian, tarif, qty, potongan, dan periode. Slip dengan nama
+  dan periode yang sama dilewati bila diimpor ulang.
+- "Duplikat" pada slip harian membuat slip periode berikutnya (tarif tetap,
+  qty dikosongkan).
+- PDF, Excel slip, dan Rekap mendukung slip harian. Di Rekap, kolom "Gaji /
+  proses" berisi gaji pokok, lembur, dan potongan (harian) atau total proses
+  (borongan); uang makan tetap kolom sendiri.
+
+TANDA TANGAN DI SLIP
+--------------------
+- Di PDF dan Excel slip, kolom "Hormat kami," berisi tanda tangan pemilik di atas
+  garis, lalu di bawahnya: THAVA GARMENT STUDIO, Thania Destyrapuri, S.M., dan
+  jabatan Owner. Kolom "Diterima oleh," tetap berisi nama karyawan.
+- Gambar tanda tangan ada di assets/ttd.png (PNG dengan latar transparan,
+  tanda tangan berwarna gelap). Untuk menggantinya, timpa file itu dengan nama
+  yang sama. Bila website sering dibuka langsung dari file, ganti juga data
+  cadangannya di js/logo.js (bagian "t:").
+- Nama dan jabatan penanda tangan ada di js/app.js: cari "Thania Destyrapuri"
+  dan "Owner" (fungsi ownerN dan ownerJ).
+- PERHATIAN: gambar tanda tangan ikut terunggah ke GitHub. Pada repository
+  Public, siapa pun bisa mengunduh gambar itu. Gunakan repository Private
+  atau hosting yang dilindungi bila hal ini tidak diinginkan.
+
+PASANG SEBAGAI APLIKASI DI WINDOWS 10 (PWA)
+-------------------------------------------
+Website ini bisa dipasang seperti aplikasi: muncul di Start Menu dan taskbar,
+terbuka di jendela sendiri tanpa kolom alamat, dan tetap bisa dibuka tanpa
+internet setelah pernah dibuka satu kali (pustaka Excel/PDF disimpan otomatis).
+
+Syarat: website harus dibuka lewat alamat hosting (https), misalnya GitHub Pages.
+Pemasangan TIDAK tersedia bila index.html dibuka langsung dari folder (file).
+
+Langkah di Google Chrome:
+1. Buka alamat website (https://...github.io/...) dan login.
+2. Klik tombol "Pasang aplikasi" di kanan atas halaman, atau ikon pasang
+   (monitor dengan panah) di ujung kanan kolom alamat.
+   Cara lain: menu titik tiga > "Transmisikan, simpan, dan bagikan" >
+   "Instal halaman sebagai aplikasi".
+3. Klik "Instal". Aplikasi muncul di Start Menu dan bisa dipin ke taskbar atau
+   desktop (klik kanan ikonnya).
+Langkah di Microsoft Edge: menu titik tiga > "Aplikasi" > "Instal situs ini
+sebagai aplikasi".
+
+Catatan penting:
+- Data (kode proses, slip, nomor WhatsApp) memakai penyimpanan browser yang
+  SAMA dengan alamat website itu. Bila sebelumnya Anda mengisi data lewat file
+  di folder (alamat file:///), data itu tidak ikut. Pindahkan dengan tombol
+  "Cadangkan" di tampilan lama lalu "Pulihkan" di aplikasi.
+- Login tetap diminta setiap aplikasi dibuka.
+- Setelah mengunggah versi baru ke GitHub, aplikasi akan memakai versi baru
+  begitu dibuka dengan internet aktif.
+- Untuk menghapus: Pengaturan Windows > Aplikasi, atau klik kanan ikonnya >
+  Copot pemasangan.
+
+LOGIN
+-----
+- Saat dibuka, website meminta username dan password. Keduanya TIDAK tertulis
+  di file mana pun. Data kode proses dan harga di js/data.js dienkripsi dengan
+  kunci dari username dan password, sehingga tanpa login tidak bisa dibaca.
+- Login berlaku selama tab browser terbuka. Tombol "Keluar" di kanan atas
+  mengakhiri sesi.
+- Ini perlindungan untuk website statis, bukan sistem akun di server. Siapa pun
+  yang tahu username dan password bisa masuk. Pakai password yang panjang dan
+  jangan dibagikan sembarangan.
+- Untuk mengganti username atau password, file js/data.js harus dibuat ulang
+  (karena dienkripsi dengan password itu). Minta dibuatkan ulang.
+
+
+PENYIMPANAN DATA (BACA INI)
+---------------------------
+- Semua perubahan (data kode proses, slip gaji, nomor WhatsApp) tersimpan
+  otomatis DI BROWSER yang dipakai. Tidak ada yang dikirim ke server.
+- Karena itu data hanya ada di perangkat dan browser tersebut. HP dan komputer
+  yang berbeda punya data sendiri-sendiri.
+- Jangan menghapus data situs atau riwayat browser tanpa membuat cadangan.
+- Tombol "Cadangkan" menyimpan SELURUH data menjadi file .json. Tombol
+  "Pulihkan" memuat file itu kembali. Gunakan untuk cadangan rutin atau
+  memindahkan data ke perangkat lain.
+- Mengganti file website di GitHub dengan versi baru tidak menghapus data di
+  browser.
+- Data slip dan nomor WhatsApp karyawan tidak ada di file website, hanya di
+  browser pemakai.
+- Data di browser tidak dienkripsi. Tekan "Keluar" setelah selesai bila
+  memakai perangkat bersama.
+
+
+SLIP GAJI PER TANGGAL (GAJIAN DUA MINGGU SEKALI)
+------------------------------------------------
+- Setiap slip punya kolom "Tanggal gajian". Slip baru otomatis diberi tanggal
+  hari ini, dan bisa diubah di form slip.
+- Slip lama yang belum bertanggal diisi otomatis dengan tanggal pembuatannya.
+  Periksa dan koreksi bila tidak sesuai.
+- Daftar karyawan dikelompokkan per tanggal gajian, lengkap dengan subtotal
+  tiap tanggal, sehingga gajian tanggal berbeda tidak tercampur.
+- Filter tanggal: tombol Semua, Hari ini, 14 hari, Bulan ini, atau isi
+  "Dari tanggal" dan "Sampai tanggal" sendiri. Kartu ringkasan, jumlah slip, dan
+  total gaji mengikuti filter.
+- Tombol PDF, Excel, dan Rekap di atas daftar memakai slip yang sedang tampil.
+  Contoh: atur Dari 10 Des dan Sampai 23 Des, lalu klik Rekap untuk total gaji
+  gajian itu saja.
+- "Rekap" menghasilkan file Excel dua sheet: "Rekap" (tanggal, nama, bagian,
+  subtotal proses, uang makan, total, dan total keseluruhan) dan "Per Tanggal"
+  (jumlah slip dan total gaji tiap tanggal gajian).
+- "Periode kerja" diisi dengan tanggal mulai dan tanggal akhir (misalnya
+  11 Des s/d 24 Des 2026), menggantikan teks periode lama. Slip baru otomatis
+  memakai periode yang sama dengan slip sebelumnya. Tombol "Duplikat" membuat
+  slip untuk gajian berikutnya: periode dan tanggal gajian otomatis maju
+  sepanjang periode (misalnya 14 hari), dan jumlah (qty) dikosongkan.
+- Slip lama yang masih bertulisan periode teks (mis. NOVEMBER 2026) tetap
+  tampil sampai tanggal periodenya diisi.
+- Tanggal gajian juga tercetak di PDF, Excel slip, nama file, dan pesan
+  WhatsApp.
+
+
+FITUR
+-----
+- Tombol "+ Sheet" menampilkan dua pilihan tampilan: "Proses lengkap" (Kode, Nama
+  proses, Harga, Pembulatan harga baru, Pembulatan harga, Original detik, Jumlah
+  detik, Target 8 jam, Target per jam) dan "Daftar sederhana" (Kode, Keterangan
+  proses, Harga, dengan total). Tampilan tidak bisa diubah setelah sheet dibuat.
+- Beberapa sheet kode proses, tambah/ubah nama/hapus sheet, edit langsung di
+  tabel, pencarian, penanda kode ganda, unduh semua data ke Excel.
+- Slip gaji per karyawan. Keterangan dan harga diambil otomatis dari kode.
+  Uang makan (nama, qty, harga, atau jumlah) bisa diubah.
+- Tambah proses di slip: pakai baris krem di bagian paling bawah tabel, tepat di
+  bawah proses yang sudah dimasukkan (tidak perlu menggulir ke tempat lain).
+  Ketik kode, Enter, isi qty, Enter. Nama proses, harga, dan jumlah muncul
+  langsung di baris itu sebelum ditambahkan, lalu kursor kembali ke kolom kode
+  untuk proses berikutnya. Pilih sheet di kolom paling kiri baris itu bila kode
+  yang sama ada di beberapa sheet.
+- Unduh slip sebagai PDF atau Excel (.xlsx), satu slip atau semua sekaligus.
+- Kirim ke WhatsApp: di HP lewat menu bagikan file, di komputer PDF diunduh
+  lalu chat WhatsApp karyawan dibuka dan file dilampirkan manual.
+
+
+MENGGANTI LOGO
+--------------
+Ganti file di folder assets dengan nama yang SAMA (setelah itu ganti juga
+js/logo.js bila website sering dibuka langsung dari file):
+- logo-putih.png  : logo berwarna terang/putih, tanpa latar (untuk banner
+                    biru, kop slip, PDF, dan Excel).
+- logo-asli.png   : logo berwarna gelap, tanpa latar (untuk halaman login).
+- favicon.png     : ikon kecil persegi, sekitar 64x64 piksel.
+Gunakan PNG dengan latar transparan. Bila logo di browser tidak berubah, tekan
+Ctrl+F5, atau ubah angka "?v=1" di index.html menjadi "?v=2".
+
+
+MENGUBAH TAMPILAN
+-----------------
+- Warna utama: bagian ":root" di paling atas css/style.css
+  (--den = biru denim, --cop = tembaga).
+- Nama usaha dan alamat bawaan: konstanta CO0 di js/app.js. Alamat di slip
+  juga bisa diubah langsung di halaman slip.
+- Setelah mengubah css atau js dan mengunggah ulang, naikkan angka "?v=" di
+  index.html agar browser memuat versi terbaru.
+
+
+CATATAN TEKNIS
+--------------
+- Rumus harga pada sheet jenis Proses:
+  Harga = Target per hari / (28800 / (Original detik / 5 + 0,15)).
+  Sama dengan rumus di file Excel asli.
+- Pustaka dari internet (perlu koneksi): SheetJS dan ExcelJS (Excel), jsPDF
+  (PDF), serta font Google (Bricolage Grotesque dan Hanken Grotesk).
+- Jika logo tidak muncul di PDF/Excel, nama usaha dicetak sebagai teks
+  sebagai gantinya. Biasanya terjadi bila website dibuka tanpa hosting.
